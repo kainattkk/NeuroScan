@@ -1,0 +1,5 @@
+# Treat Jupyter Notebooks as Python files for language stats
+*.ipynb linguist-language=Python
+
+# Optional: If you want to see text diffs instead of binary/JSON diffs
+*.ipynb diff=python
