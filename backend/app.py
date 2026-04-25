@@ -21,6 +21,7 @@ from PIL import Image
 # ── TensorFlow / Keras ────────────────────────────────────────────────────────
 import tensorflow as tf
 from tensorflow import keras
+from tensorflow.keras.applications.efficientnet import preprocess_input
 
 app = Flask(__name__)
 CORS(app)   # allow requests from the frontend (any origin during development)
@@ -81,7 +82,8 @@ def preprocess_image(file_bytes: bytes) -> np.ndarray:
     """Read raw image bytes → normalised (1, 224, 224, 3) float32 array."""
     img = Image.open(io.BytesIO(file_bytes)).convert('RGB')
     img = img.resize(IMG_SIZE, Image.LANCZOS)
-    arr = np.array(img, dtype=np.float32) / 255.0   # scale to [0, 1]
+    arr = np.array(img, dtype=np.float32)
+    arr = preprocess_input(arr)  # scale to [0, 1]
     return np.expand_dims(arr, axis=0)               # add batch dim
 
 # ── Routes ────────────────────────────────────────────────────────────────────

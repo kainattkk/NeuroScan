@@ -1,0 +1,32 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+bin/
+lib/
+include/
+
+# Python Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Large Model Files
+# (It is best practice to keep these out of Git and download them separately)
+*.keras
+*.h5
+*.pkl
+*.joblib
+*.weights.h5
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# Data and Logs
+dataset/
+logs/
+*.log
+
+# Environment Variables / Secrets
+.env
